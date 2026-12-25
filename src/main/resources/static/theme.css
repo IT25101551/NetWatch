@@ -1,0 +1,15 @@
+body { background: radial-gradient(circle at top, #1c3a56, #0b1826 70%) fixed; }
+h1 small { font-size: .9rem; color: var(--mood, #f2b134); margin-left: 8px; }
+nav { display: flex; gap: 12px; align-items: center; }
+.hero { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; padding: 24px; margin-bottom: 24px;
+    border: 1px solid var(--mood, #456580); border-radius: 20px; background: #13293d; }
+.hero h2 { font-size: 2.4rem; margin: 0; color: var(--mood, #e6eef5); }
+#radar { position: relative; width: 180px; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+    background: repeating-radial-gradient(circle, transparent 0 28px, #456580 29px 30px); }
+#radar::after { content: ""; position: absolute; inset: 0; animation: sweep 4s linear infinite;
+    background: conic-gradient(transparent 270deg, #ffffff40); }
+#radar i { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--mood); }
+@keyframes sweep { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #radar::after { animation: none; } }
+label { display: block; padding: 12px; margin-bottom: 8px; background: #17324a; border-radius: 10px; }
+progress { width: 100%; accent-color: #5fd39a; }

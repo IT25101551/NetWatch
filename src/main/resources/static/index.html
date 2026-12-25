@@ -5,19 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NetWatch</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
 <body>
-<header>
-  <h1>NetWatch</h1>
-  <nav>
-    <a href="/report.csv">Download report</a>
-    <form id="logout" method="post" action="/logout" style="display:inline; margin-left:12px">
-      <button>Log out</button>
-    </form>
-  </nav>
-</header>
+<header><h1>NetWatch <small>Mission control</small></h1><nav><a href="/report.csv">Download report</a><form id="logout" method="post" action="/logout"><button>Log out</button></form></nav></header>
 <main>
+  <div class="hero"><div id="radar" aria-hidden="true"></div><div><h2 id="level">Checking…</h2><p id="summary"></p></div></div>
   <div id="cards"></div>
   <section><h2>Traffic, last 30 minutes (KB)</h2><canvas id="chart" height="70"></canvas></section>
   <section><h2>Alerts</h2><input id="search" placeholder="Search by IP or rule"><div class="scroll"><table id="alerts"></table></div></section>
@@ -25,5 +19,6 @@
   <section><h2>Recent connections</h2><div class="scroll"><table id="connections"></table></div></section>
 </main>
 <script src="app.js"></script>
+<script src="hero.js"></script>
 </body>
 </html>

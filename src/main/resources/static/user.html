@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NetWatch</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<header><h1>NetWatch <small>My safety shield</small></h1><nav><form id="logout" method="post" action="/logout"><button>Log out</button></form></nav></header>
+<main>
+    <div class="hero"><div id="radar" aria-hidden="true"></div><div><h2 id="level">Checking…</h2><p id="summary"></p></div></div>
+    <section><h2>Today’s safety checklist</h2>
+        <label><input type="checkbox"> I installed waiting updates</label>
+        <label><input type="checkbox"> I checked links before clicking</label>
+        <label><input type="checkbox"> I kept my passwords and OTPs private</label>
+        <progress id="score" max="3" value="0"></progress>
+    </section>
+    <section><h2>Something looks strange?</h2><p>Don’t click or reply. Tell your administrator what you saw and when.</p></section>
+</main>
+<script src="hero.js"></script>
+<script>
+    document.addEventListener("change", () =>
+        document.getElementById("score").value = document.querySelectorAll("input:checked").length);
+    fetch("/csrf").then(r => r.json()).then(t => {
+        const input = Object.assign(document.createElement("input"), { type: "hidden", name: t.parameterName, value: t.token });
+        document.getElementById("logout").append(input);
+    });
+</script>
+</body>
+</html>
