@@ -29,3 +29,15 @@ Install Npcap (Windows) or libpcap, set `netwatch.capture-ip` in `local.properti
 
 ## Limitations
 This is a learning project. It detects but does not block attacks, traffic history is lost on restart, and an alert does not prove an attack.
+
+## Run it
+1. Clone the repository and open the folder containing `pom.xml` in IntelliJ IDEA.
+2. Create a file named `local.properties` next to `pom.xml`:
+   ```
+   spring.security.user.password=choose-an-admin-password
+   netwatch.viewer.password=choose-a-user-password
+   ```
+3. Run `NetWatchApplication` with that folder as the working directory.
+4. Open http://127.0.0.1:8080 and log in as `admin` or `user`.
+
+The admin sees full monitoring details. The user sees a summary and a safety checklist.
