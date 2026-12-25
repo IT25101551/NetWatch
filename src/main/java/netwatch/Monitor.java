@@ -1,11 +1,11 @@
 package netwatch;
 
 import java.util.*;
-import java.util.function.*;
 import java.util.stream.*;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
-/** Keeps traffic and alerts in memory and applies the detection rules. */
+/** Keeps traffic in memory, saves alerts in the database and applies the detection rules. */
 @Service
 public class Monitor {
     public record Connection(double ts, String src, String dst, int port, String proto, long bytes, boolean syn) {}
@@ -15,8 +15,10 @@ public class Monitor {
     public record Ip(String src, long total, long bytes, long ports) {}
 
     private final List<Connection> connections = new ArrayList<>();
-    private final List<Alert> alerts = new ArrayList<>();
+    private final JdbcTemplate db;
     private double lastCheck;
+
+    public Monitor(JdbcTemplate db) { this.db = db; }
 
     static double now() { return System.currentTimeMillis() / 1000.0; }
 
@@ -47,23 +49,23 @@ public class Monitor {
     }
 
     private void raise(String rule, String severity, Connection c, String detail) {
-        boolean seen = alerts.stream().anyMatch(a -> a.rule().equals(rule) && a.src().equals(c.src())
-                && a.dst().equals(c.dst()) && a.ts() > now() - 600);
-        if (!seen) alerts.add(new Alert(alerts.size() + 1, now(), rule, severity,
-                c.src(), c.dst(), detail, "New"));
+        Integer seen = db.queryForObject(
+                "SELECT COUNT(*) FROM alerts WHERE rule_name=? AND src=? AND dst=? AND ts>?",
+                Integer.class, rule, c.src(), c.dst(), now() - 600);
+        if (seen == 0) db.update(
+                "INSERT INTO alerts(ts,rule_name,severity,src,dst,detail,status) VALUES(?,?,?,?,?,?,'New')",
+                now(), rule, severity, c.src(), c.dst(), detail);
     }
 
     public synchronized boolean setStatus(int id, String status) {
-        if (id < 1 || id > alerts.size()) return false;
-        Alert a = alerts.get(id - 1);
-        alerts.set(id - 1, new Alert(id, a.ts(), a.rule(), a.severity(), a.src(), a.dst(), a.detail(), status));
-        return true;
+        return db.update("UPDATE alerts SET status=? WHERE id=?", status, id) == 1;
     }
 
     public synchronized List<Alert> alerts() {
-        List<Alert> copy = new ArrayList<>(alerts);
-        Collections.reverse(copy);
-        return copy;
+        return db.query("SELECT * FROM alerts ORDER BY id DESC",
+                (r, n) -> new Alert(r.getInt("id"), r.getDouble("ts"), r.getString("rule_name"),
+                        r.getString("severity"), r.getString("src"), r.getString("dst"),
+                        r.getString("detail"), r.getString("status")));
     }
 
     public synchronized Map<String, Object> summary() {
