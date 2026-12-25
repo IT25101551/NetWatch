@@ -1,0 +1,6 @@
+local.properties
+target/
+out/
+data/
+.idea/
+*.iml

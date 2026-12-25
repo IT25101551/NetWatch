@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NetWatch login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+<div class="radar" aria-hidden="true"><i></i><i></i><i></i></div>
+<form method="post" action="/login">
+    <h1>NetWatch</h1>
+    <p id="message" role="status">Sign in to view your network.</p>
+    <label>Username <input name="username" autocomplete="username" required autofocus></label>
+    <label>Password <input id="password" name="password" type="password" autocomplete="current-password" required></label>
+    <label class="show"><input id="show" type="checkbox"> Show password</label>
+    <input type="hidden" id="csrf">
+    <button disabled>Sign in</button>
+</form>
+<script>
+    const el = id => document.getElementById(id);
+    const query = new URLSearchParams(location.search);
+    if (query.has("error")) el("message").textContent = "Wrong username or password. Try again.";
+    if (query.has("logout")) el("message").textContent = "You have signed out.";
+    el("show").onchange = e => el("password").type = e.target.checked ? "text" : "password";
+    fetch("/csrf").then(r => r.json()).then(t => {
+        el("csrf").name = t.parameterName;
+        el("csrf").value = t.token;
+        document.querySelector("button").disabled = false;
+    });
+</script>
+</body>
+</html>

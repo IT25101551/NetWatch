@@ -1,0 +1,17 @@
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #0f2233; color: #e6eef5; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 0 24px; border-bottom: 3px solid #f2b134; }
+a { color: #f2b134; }
+main { max-width: 1100px; margin: auto; padding: 16px; }
+section { margin-bottom: 32px; }
+h2 { font-size: 1.1rem; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #2b465e; white-space: nowrap; }
+.High { color: #ff7b6b; }
+.Medium { color: #f2b134; }
+select { background: #17324a; color: inherit; border: 1px solid #456580; padding: 4px; }
+
+#cards { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+#cards div { flex: 1; min-width: 160px; padding: 16px; background: #17324a; border-radius: 8px; }
+#cards strong { display: block; font-size: 2rem; color: #f2b134; }
+button, #search { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #456580; background: #17324a; color: inherit; }
